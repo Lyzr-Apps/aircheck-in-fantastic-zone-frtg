@@ -1,0 +1,33 @@
+{
+  "agent_name": "Email Parser Agent",
+  "agent_id": "699b4e2d99a581580fa6030b",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "property_name": {
+      "type": "string",
+      "description": "Nome do imóvel extraído do email"
+    },
+    "check_in_date": {
+      "type": "string",
+      "description": "Data de check-in no formato DD/MM/YYYY"
+    },
+    "check_out_date": {
+      "type": "string",
+      "description": "Data de check-out no formato DD/MM/YYYY"
+    },
+    "num_guests": {
+      "type": "string",
+      "description": "Número de hóspedes"
+    },
+    "guest_name": {
+      "type": "string",
+      "description": "Nome do hóspede principal"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observações sobre campos não encontrados ou informações adicionais"
+    }
+  }
+}

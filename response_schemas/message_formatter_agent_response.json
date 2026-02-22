@@ -1,0 +1,20 @@
+{
+  "agent_name": "Message Formatter Agent",
+  "agent_id": "699b4e3a35710a91572bfd4f",
+  "description": "Receives all reservation and guest data, formats a clear and organized message for sending via WhatsApp to the building's front desk.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "formatted_message": "string",
+    "property_name": "string",
+    "check_in_date": "string",
+    "summary": "string"
+  },
+  "example_response": {
+    "formatted_message": "Mensagem formatada pronta para envio via WhatsApp",
+    "property_name": "Nome do im\u00f3vel",
+    "check_in_date": "Data de check-in",
+    "summary": "Resumo breve da mensagem para preview"
+  }
+}

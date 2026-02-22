@@ -1,0 +1,71 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Host Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "email_parser_agent",
+        "type": "Agent",
+        "label": "Email Parser Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699b4e2d99a581580fa6030b",
+        "metadata": {
+          "name": "Email Parser Agent",
+          "description": "Receives pasted Airbnb confirmation email content from the host, extracts and structures property name, check-in/check-out dates, and number of guests.",
+          "model": "gpt-4.1",
+          "provider": "openai",
+          "temperature": 0.2,
+          "top_p": 1,
+          "has_tools": true,
+          "tools": ["GMAIL_FETCH_EMAILS"]
+        }
+      },
+      {
+        "id": "message_formatter_agent",
+        "type": "Agent",
+        "label": "Message Formatter Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699b4e3a35710a91572bfd4f",
+        "metadata": {
+          "name": "Message Formatter Agent",
+          "description": "Receives all reservation and guest data, formats a clear and organized message for sending via WhatsApp to the building's front desk.",
+          "model": "gpt-4.1",
+          "provider": "openai",
+          "temperature": 0.3,
+          "top_p": 1,
+          "has_tools": false,
+          "schedule": {
+            "schedule_id": "699b4e3e399dfadeac384d5c",
+            "cron_expression": "0 9 * * *",
+            "timezone": "America/Sao_Paulo",
+            "message": "Check for reservations with check-in today and send formatted WhatsApp messages to the corresponding building front desks."
+          }
+        }
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "email_parser_agent"
+      },
+      {
+        "source": "email_parser_agent",
+        "target": "message_formatter_agent"
+      },
+      {
+        "source": "message_formatter_agent",
+        "target": "output_node"
+      }
+    ]
+  }
+}

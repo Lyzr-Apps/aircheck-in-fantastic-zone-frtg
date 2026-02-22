@@ -1,0 +1,25 @@
+{
+  "agent_name": "Message Formatter Agent",
+  "agent_id": "699b4e3a35710a91572bfd4f",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "formatted_message": {
+      "type": "string",
+      "description": "Mensagem formatada pronta para envio via WhatsApp"
+    },
+    "property_name": {
+      "type": "string",
+      "description": "Nome do imóvel"
+    },
+    "check_in_date": {
+      "type": "string",
+      "description": "Data de check-in"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Resumo breve da mensagem para preview"
+    }
+  }
+}

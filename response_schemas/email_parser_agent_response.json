@@ -1,0 +1,24 @@
+{
+  "agent_name": "Email Parser Agent",
+  "agent_id": "699b4e2d99a581580fa6030b",
+  "description": "Receives pasted Airbnb confirmation email content from the host, extracts and structures property name, check-in/check-out dates, and number of guests.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "property_name": "string",
+    "check_in_date": "string",
+    "check_out_date": "string",
+    "num_guests": "string",
+    "guest_name": "string",
+    "notes": "string"
+  },
+  "example_response": {
+    "property_name": "Nome do im\u00f3vel extra\u00eddo do email",
+    "check_in_date": "Data de check-in no formato DD/MM/YYYY",
+    "check_out_date": "Data de check-out no formato DD/MM/YYYY",
+    "num_guests": "N\u00famero de h\u00f3spedes",
+    "guest_name": "Nome do h\u00f3spede principal",
+    "notes": "Observa\u00e7\u00f5es sobre campos n\u00e3o encontrados ou informa\u00e7\u00f5es adicionais"
+  }
+}
